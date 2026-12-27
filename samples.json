@@ -1,0 +1,5 @@
+[
+ {"text": "Sample notice. Company: Nimbus Labs. Role: Backend Developer Intern. Eligible graduating batches: 2027 and 2028. Stipend Rs 30,000 per month. Last date to apply: 15 January 2027. Apply at https://example.com/nimbus", "company": "Nimbus", "batches": [2027, 2028], "deadline": "2027-01-15", "query": "python backend internship"},
+ {"text": "Sample notice. Company: Kite Analytics. Role: Data Analyst Trainee. Only the 2026 batch may apply. Salary 6 LPA. Apply before 5 January 2027 at https://example.com/kite", "company": "Kite", "batches": [2026], "deadline": "2027-01-05", "query": "dashboard and SQL job"},
+ {"text": "Sample notice. Company: Orbit Apps. Role: Mobile App Intern using Flutter. Batches 2027, 2028 and 2029 are welcome. Unpaid for one month, then Rs 15,000. Apply at https://example.com/orbit", "company": "Orbit", "batches": [2027, 2028, 2029], "deadline": "", "query": "flutter app opening"}
+]

@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlacementLens</title>
+<style>body{font:16px system-ui;max-width:640px;margin:auto;padding:16px}textarea,input{width:100%;box-sizing:border-box;padding:8px;margin:4px 0}button{padding:8px 16px}pre{white-space:pre-wrap;background:#f3f4f6;padding:12px}</style>
+<h1>PlacementLens</h1>
+<h3>1. Paste a placement notice</h3><textarea id="n" rows="8"></textarea><button onclick="add()">Save</button>
+<h3>2. Ask a question</h3><input id="q" placeholder="Can a 2027 student apply? What is the deadline?"><button onclick="ask()">Ask</button>
+<pre id="out"></pre>
+<script>
+const past=[];
+async function post(url,body){
+  out.textContent="Working...";
+  const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(!r.ok){out.textContent="Error "+r.status+". Check the input and server log.";return null}
+  return r.json();
+}
+async function add(){const d=await post("/notices",{text:n.value});if(d)out.textContent=JSON.stringify(d,null,2)}
+async function ask(){const question=q.value,d=await post("/ask",{question,history:past.slice(-5)});
+  if(d){past.push([question,d.answer]);out.textContent=d.answer+"\n\nSources: notice "+d.notice_ids.join(", ")}}
+</script>
